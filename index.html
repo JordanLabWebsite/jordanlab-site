@@ -1,1740 +1,457 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-	  <link rel="preload" as="image" href="images/Background.jpg">
-
-    <title>Bryen Jordan, PhD | JordanBrainLab • Neuroscience at Albert Einstein College of Medicine</title>
-    <meta name="description" content="The Jordan Brain Lab, directed by Dr. Bryen Jordan, investigates oligodendrocytes, myelination, and neurodevelopmental disorders." />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+ExtraCondensed:wght@700&display=swap" rel="stylesheet">
-
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
-
-    <style>
-      :root {
-        --bg: #0b0c10;
-        --panel: #14161b;
-        --text: #e8eef2;
-        --muted: #9aa7b4;
-        --accent: #60a5fa;
-        --accent-2: #34d399;
-        --maxw: 1150px;
-      }
-      * { box-sizing: border-box; }
-      html, body { height: 100%; }
-      body {
-        margin: 0; color: var(--text);
-        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-        background: radial-gradient(1200px 800px at 20% -10%, rgba(96,165,250,.14), transparent 60%),
-                    radial-gradient(900px 600px at 110% 10%, rgba(52,211,153,.10), transparent 60%),
-                    var(--bg);
-      }
-      a { color: var(--accent); text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
-
-      /* Nav */
-/* Header: lighter + translucent so it blends with the hero */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(11, 12, 16, 0.45);          /* translucent */
-  backdrop-filter: saturate(140%) blur(6px);    /* soft glass effect */
-  -webkit-backdrop-filter: saturate(140%) blur(6px);
-  border-bottom: none;
-  box-shadow: none;
-}
-
-/* remove the solid dark overlay that forced a seam */
-header::after { content: none; }
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  height: 100px;                 /* ↓ from 150px */
-  padding: 0 1.25rem;           /* tighter padding */
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  font-weight: 800;
-  font-size: 1.6rem;           /* smaller */
-  color: turquoise;
-  font-family: Arial, sans-serif;
-	position: relative;
-}
-
-.brand .logo {
-  width: 140px;                  /* ↓ from 100px */
-  height: auto;
-    display: block;                /* NEW: avoid inline-img baseline gaps */
-  position: relative;            /* NEW */
-	top: 12px; }                    /* NEW: nudges logo down so overflow is below */
-  /* tweak this number (e.g., 8–18px) until it looks perfect */
-		
-.menu a {
-  font-size: 1.2rem;              /* ↓ from 1.4rem */
-  padding: 0.4rem 0.6rem;
-  color: var(--text);
-  opacity: .9;
-}
-
-.menu a:hover { opacity: 1; }
-      .menu-toggle { display: none; font-size: 1.3rem; background: none; border: 1px solid rgba(148,163,184,.3); color: var(--text); padding: .4rem .6rem; border-radius: .6rem; }
-
-     /* Hero: pull it slightly under the sticky header and add a top fade */
-.hero {
-  /* keep your background image settings */
-  padding: 16rem 0 8rem;
-  text-align: center;
-  background: url("images/Background.jpg") no-repeat center center;
-  background-size: cover;
-  background-attachment: fixed;
-  position: relative;
-  z-index: 0;
-
-  /* let the hero slide under the header so the fade looks continuous */
-  margin-top: -72px;                          /* equal to .nav height */
-  padding-top: calc(5rem + 72px);             /* keep text position */
-}
-
-/* One pseudo-element, two layered gradients:
-   - TOP gradient (on top): fades from page bg color → transparent (so the image fades out under the navbar)
-   - BOTTOM gradient: gentle darkening for text legibility */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    /* top fade into page background */
-    linear-gradient(to bottom, var(--bg) 0%, rgba(11,12,22,0) 32%),
-    /* bottom readability shade */
-    linear-gradient(to bottom, rgba(0,0,0,0.0) 70%, var(--bg) 100%);
-  z-index: 0;
-}
-
-		.hero { position: relative; }
-.hero > * { position: relative; z-index: 1; }
-
-
-.hero h1{
-  font-family: 'Noto Sans ExtraCondensed', sans-serif;
-  font-size: clamp(2.8rem, 7vw, 4rem);  /* responsive: ~38px → ~58px */
-  line-height: 1.15;
-  margin: 0 0 .6rem;
-  color: #fff;
-  font-weight: 800;
-  text-shadow: 0 3px 12px rgba(0,0,0,.55);
-}
-
-.hero p{
-  font-size: clamp(1.1rem, 2.2vw, 1.3rem); /* ~17px → ~20px */
-  line-height: 1.5;
-  margin: 0 auto 1.2rem;
-  max-width: 70ch;
-  color: #e6ecff;
-  text-shadow: 0 2px 8px rgba(0,0,0,.5);
-}
-
-	@media (max-width: 640px) {
-  .hero{
-    /* fixed backgrounds are buggy on mobile; turn it off */
-    background-attachment: scroll;
-
-    /* keep it full-bleed but show a higher slice of the image */
-    background-size: cover;
-    background-position: center 25%;
-
-    /* a bit tighter spacing on small screens */
-    padding: 6rem 0 4rem;
-    margin-top: -72px; /* keep aligned with sticky header */
-  }
-
-  /* slightly smaller hero text for narrow screens */
-  .hero h1{
-    font-size: clamp(2rem, 9vw, 2.6rem);
-  }
-  .hero p{
-    font-size: clamp(0.98rem, 3.5vw, 1.1rem);
-	font-weight: 800;
-  }
-}
-/* Base “glass” container: no blur here, just positioning + light tint */
-/* Container: no mask here; just layout */
-.hero-glass {
-  position: relative;
-  display: inline-block;
-  padding: 2rem 3rem;
-  border-radius: 16px;
-  overflow: hidden;           /* keeps rounded corners */
-  background: transparent;    /* don't tint the text layer */
-  isolation: isolate;         /* reliable stacking for z-index */
-  color: #e8eef2;
-}
-
-/* Blurred (and masked) backdrop layer */
-.hero-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
-
-  /* ensure the blur paints + add subtle tint behind text */
-  background: rgba(0,0,0,0.25);        /* adjust 0.12–0.25 to taste */
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(16px);
-
-  /* fade the blur/tint out at the edges (ellipse = faster vertical falloff) */
-  -webkit-mask-image: radial-gradient(
-    ellipse 60% 50% at 50% 50%,
-    #000 65%,
-    #0000 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 50% 50% at 50% 50%,
-    #000 65%,
-    #0000 100%
-  );
-  -webkit-mask-size: cover;  mask-size: cover;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-}
-
-/* Keep your text above the blur layer */
-.hero-glass > * {
-  position: relative;
-  z-index: 1;
-}
-
-
-		@supports not (mask-image: radial-gradient(#000, #0000)) {
-  .hero-glass::before {
-    /* no mask; just leave the blur uniform */
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .hero-glass {
-    /* stronger center tint, lighter edges to “fake” blur fade */
-    background: radial-gradient(
-      closest-side at 50% 50%,
-      rgba(0,0,0,0.32) 0%,
-      rgba(0,0,0,0.20) 60%,
-      rgba(0,0,0,0.00) 100%
-    );
-  }
-}
-
-
-.sr-only {
-  position:absolute !important;
-  width:1px;height:1px;
-  padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
-}
- .cta-grid {
-  display: flex;
-  justify-content: center;   /* center row in hero */
-  gap: 2rem;                 /* space between each item */
-  flex-wrap: wrap;           /* allow stacking on smaller screens */
-  margin-top: 8rem;
-  width: 100%;
-  max-width: 1200px;         /* optional: keep row from stretching too wide */
-}
-
-.cta-item {
-  flex: 1 1 0;               /* all items share space equally */
-  min-width: 250px;          /* don’t shrink too small */
-  max-width: 350px;          /* optional cap for nicer balance */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.cta-item .btn {
-  margin-bottom: 0.6rem;
-  white-space: normal;       /* button text can wrap */
-  text-align: center;
-  width: 100%;               /* make buttons same width inside card */
-}
-
-.cta-item p {
-  font-size: 0.95rem;
-  line-height: 1.4;
-  color: #d1d5db;
-}
-
-
-      .btn { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.1rem; border-radius: .8rem; border: 1px solid rgba(148,163,184,.25); font-weight: 600; }
-      .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0c10; border-color: transparent; }
-
-      /* Sections */
-      .section { padding: 2.5rem 0; }
-      .section h2 { margin: 0 0 1rem; font-size: clamp(2rem, 2.5vw, 2.6rem); text-align: center; font-weight: 800; }
-
-      /* Research */
-      .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .card { background: var(--panel); border: 1px solid rgba(148,163,184,.15); border-radius: 1rem; padding: 1.2rem; }
-      .card h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
-      .card p { margin: 0; color: var(--muted); }
-/* Seamless Overview section */
-.overview {
-  position: relative;
-  background: none; /* remove gradient */
-  border: none;         /* no borders */
-  color: #f0f4ff;
-  padding: 2.5rem 0;
-}
-
-.overview::before {
-  content: none;                 /* remove pseudo-element entirely */
-}
-
-.overview h2 {
-  margin: 0 0 .5rem;
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-  font-weight: 800;
-  color: #ffffff;
-  text-align: center;
-}
-
-.overview-text {
-  max-width: none;
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.7;
-  color: #d4d9e6;
-	text-align: center;
-}
-
-@media (max-width: 640px) {
-  .overview-text {
-    max-width: 70ch;
-  }
-}
-
-
-		/* Research at a glance */
-.glance-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.glance-card {
-  position: relative;
-  background: var(--panel);
-  border: 1px solid rgba(148,163,184,.15);
-  border-radius: 1rem;
-  overflow: hidden;
-  min-height: 220px;
-}
-
-.glance-card a {
-  color: inherit;
-  text-decoration: none;
-  display: block;
-  height: 100%;
-}
-
-.glance-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;      /* consistent thumbs */
-  overflow: hidden;
-}
-
-.glance-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;  /* no cropping */
-  background: #0f141b;  /* optional matte behind the image */
-}
-
-.glance-card:hover .glance-media img {
-  transform: scale(1.04);
-}
-
-.glance-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.15), rgba(0,0,0,0));
-}
-
-.glance-body {
-  padding: .9rem;
-}
-
-.glance-title {
-  font-weight: 700;
-  margin: 0 0 .25rem;
-	text-align: center; 
-}
-
-.glance-meta {
-  font-size: .95rem;
-  color: var(--muted);
-	text-align: center; 
-}
-
-.glance-summary {
-  margin-top: .4rem;
-  color: var(--muted);
-  font-size: .95rem;
-	text-align: center; 
-}
-
-/* Responsive: stack on small screens */
-@media (max-width: 900px) {
-  .glance-grid { grid-template-columns: 1fr; }
-}
-
-
-      /* People */
-.people-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));  /* desktop default */
-}
-		/* tablets */
-@media (max-width: 1024px) {
-  .people-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* phones */
-@media (max-width: 640px) {
-  .people-grid {
-    grid-template-columns: 1fr;
-  }
-}
-      .person { background: var(--panel); border: 1px solid rgba(148,163,184,.15); border-radius: 1rem; overflow: hidden; }
-/* Base person card style */
-/* People grid stays 3/2/1 columns as you set earlier */
-
-/* People grid stays 3/2/1 columns as you set earlier */
-
-/* Card */
-.person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.75rem;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.02);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-.person:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-
-/* Media frame + overlay */
-.person-media {
-  position: relative;
-  width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.person-media img {
-  width: 100%;
-  aspect-ratio: 3 / 4;      /* equal-height portraits */
-  object-fit: contain;      /* no cropping faces */
-  background: #0f141b;
-  display: block;
-  transition: transform .35s ease, filter .25s ease;
-}
-
-/* Hidden bio overlay shown on hover/focus */
-.person-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: .8rem .9rem;
-  color: #fff;
-  background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0) 55%);
-  opacity: 0;
-  transition: opacity .25s ease;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-.person:hover .person-overlay,
-.person:focus-within .person-overlay { opacity: 1; }
-.person:hover img { filter: brightness(0.4); transform: scale(1.02); }
-		/* Hide by default (desktop) */
-.bio-toggle { 
-  display: none; 
-}
-		
-		/* Mobile-only Bio button & overlay behavior */
-@media (hover: none) and (pointer: coarse) {
-  .person { position: relative; padding-bottom: 3.4rem; }   /* room for the Bio button */
-
-  /* insert a small pill button in the corner */
-  .bio-toggle {
-    position: absolute;
-    right: .5rem;
-    bottom: .5rem;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    padding: .45rem .65rem;
-    font-weight: 600;
-    font-size: .9rem;
-    border-radius: .6rem;
-    border: 1px solid rgba(255,255,255,.25);
-    background: rgba(0,0,0,.45);
-    color: #fff;
-    backdrop-filter: blur(4px);
-  }
-
-  /* keep overlay hidden by default on touch */
-  .person .person-overlay {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(8px);
-    transition: opacity .2s ease, transform .2s ease;
-    /* make long bios scroll inside the overlay */
-    display: flex;
-    align-items: flex-end;
-  }
-  .person .person-overlay .p-bio {
-    max-height: 100%;
-    overflow: auto;
-    font-size: .95rem;
-    line-height: 1.5;
-  }
-
-  /* when a card is open, show overlay */
-  .person.is-open .person-overlay {
-    opacity: 1;
-    background: rgba(0,0,0,.82);   /* dark backing so the bio is readable over the photo */
-    pointer-events: auto;
-    transform: translateY(0);
-  }
-
-.person:not(.is-open):hover .person-overlay { opacity: 0; }
-
-}
-
-
-/* Text below image */
-.p-name { font-weight: 700; margin-top: .55rem; text-align: center; }
-.p-role { color: var(--muted, #9aa7b4); font-size: 0.95rem; text-align: center; }
-.p-interest { color: var(--muted, #9aa7b4); font-size: 0.95rem; text-align: center; margin-top: .15rem; }
-
-      /* Publications */
-      .pubs { display: grid; gap: .8rem; }
-      .pub { background: var(--panel); border: 1px solid rgba(148,163,184,.15); border-radius: .8rem; padding: .9rem; }
-      .pub .title { font-weight: 650; }
-      .pub .meta { color: var(--muted); font-size: .95rem; }
-		
-		/* Alumni grid: smaller cards than .people-grid */
-.alumni-grid {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));  /* desktop: 4 across */
-}
-
-/* tablets */
-@media (max-width: 1024px) {
-  .alumni-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-/* phones */
-@media (max-width: 640px) {
-  .alumni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.alumni-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.5rem;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.02);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.alumni-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.22);
-}
-
-.alumni-card img {
-  width: 100%;
-  aspect-ratio: 3 / 4;        /* consistent portrait frame */
-  object-fit: contain;         /* don’t crop faces */
-  background: #0f141b;
-  border-radius: 10px;
-  display: block;
-}
-
-.alumni-name {
-  margin-top: .45rem;
-  font-weight: 600;
-  text-align: center;
-  font-size: 0.98rem;          /* smaller than People names */
-  color: var(--text, #e5e7eb);
-}
-		.alumni-position {
-  font-size: 0.85rem;
-  color: var(--muted, #9aa7b4);
-  text-align: center;
-  margin-top: 0.2rem;
-}
-
-.alumni-location {
-  font-size: 0.8rem;
-  color: #b0bbc8;
-  text-align: center;
-  margin-top: 0.15rem;
-}
-
-
-/* Base: single column on very small screens */
-.gallery-grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: 1fr;
-}
-
-/* Two columns on tablets */
-@media (min-width: 640px) {
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* Three columns on desktops (your request) */
-@media (min-width: 1024px) {
-  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-/* Uniform tile frame */
-.gallery-item {
-  position: relative;
-  border-radius: 14px;
-  background: #0f141b;
-  aspect-ratio: 16 / 9; overflow: hidden;       /* <- choose 16/9 or 1/1 if you prefer squares */
-}
-
-/* Apply to <img> AND <video> */
-.gallery-media {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;            /* fill the frame consistently */
-  transition: filter .25s ease, transform .25s ease;
-}
-
-/* Optional: fine-tune video defaults so they behave like images */
-.gallery-video {
-  background: #0f141b;
-}
-
-/* Caption overlay (initially hidden) */
-.gallery-caption {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: .75rem 1rem;
-  color: #fff;
-  font-size: .95rem;
-  line-height: 1.35;
-  background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0));
-  transform: translateY(100%);
-  opacity: 0;
-  transition: transform .25s ease, opacity .25s ease;
-  pointer-events: none;          /* purely informational */
-}
-		
-/* Reveal on hover and keyboard focus */
-.gallery-item:hover .gallery-caption,
-.gallery-item:focus-within .gallery-caption {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-/* On touch devices (no hover), keep captions visible */
-@media (hover: none) and (pointer: coarse) {
-  .gallery-caption {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-/* Lightbox modal */
-.lb {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: none;
-  background: rgba(0,0,0,.9);
-}
-.lb[aria-hidden="false"] {
-  display: block;
-}
-.lb-body {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  gap: .75rem;
-}
-
-/* Main image/video in modal */
-.lb img,
-.lb video {
-  width: auto !important;
-  height: auto !important;
-  max-width: 96vw;
-  max-height: 85vh;
-  object-fit: contain !important; /* never crop */
-  border-radius: 12px;
-  background: #000;
-
-}
-
-/* Safety overrides in case gallery classes sneak in */
-.lb .gallery-media {
-  width: auto !important;
-  height: auto !important;
-  object-fit: contain !important;
-}
-.lb .gallery-item {
-  aspect-ratio: auto !important; overflow: visible !important;
-}
-
-.lb-cap {
-  color: #ddd;
-  text-align: center;
-  max-width: 80ch;
-}
-.lb-close {
-  position: absolute;
-  top: .75rem;
-  right: .75rem;
-  font-size: 2rem;
-  background: transparent;
-  border: 0;
-  color: #fff;
-  cursor: pointer;
-	z-index:1001;
-	pointer-events: auto;
-}
-
-@media (max-width: 640px) {
-  .lb img,
-  .lb video {
-    max-height: 70vh;
-  }
-  .lb-close {
-    font-size: 1.8rem;
-  }
-}
-
-		/* Scrollable publications box */
-.pub-scroll {
-  max-height: 25rem;            /* tweak to show ~8 items on desktop */
-  overflow-y: auto;             /* vertical scrollbar when needed */
-  padding-right: .5rem;         /* space so text isn't under the scrollbar */
-  border: 1px solid #1f2937;    /* subtle border to “box” it */
-  border-radius: 12px;
-  background: rgba(0,0,0,0.2);  /* optional: faint background */
-}
-
-/* Smoother scroll on touch devices */
-.pub-scroll {
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Optional: make each pub a bit tighter so more fit */
-.pub { margin: 0 0 .9rem 0; }
-.pub .title { font-weight: 600; }
-.pub .meta { font-size: 0.95rem; color: var(--muted, #9aa7b4); }
-
-
-      /* Gallery */
-      .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; }
-      .gallery img { width: 100%; height: 170px; object-fit: cover; border-radius: .6rem; border: 1px solid rgba(148,163,184,.2); }
-      .gallery .wide { grid-column: span 2; }
-      .gallery .tall { grid-row: span 2; height: 350px; }
-
-      /* Join */
-      .list { display: grid; gap: .6rem; }
-      .list li { margin-left: 1rem; }
-
-      /* Contact */
-      form { display: grid; gap: .8rem; }
-      input, textarea { width: 100%; padding: .75rem .9rem; border-radius: .6rem; border: 1px solid rgba(148,163,184,.25); background: #0f1116; color: var(--text); }
-      textarea { min-height: 140px; }
-
-      footer { padding: 3rem 0; color: var(--muted); text-align: center; border-top: 1px solid rgba(148,163,184,.15); }
-
-      /* Responsive */
-      @media (max-width: 1100px) { .people-grid { grid-template-columns: repeat(3, 1fr);} .gallery { grid-template-columns: repeat(4, 1fr);} }
-      @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .two-col { grid-template-columns: 1fr; } .people-grid { grid-template-columns: repeat(2, 1fr);} .gallery { grid-template-columns: repeat(3, 1fr);} }
-      @media (max-width: 600px) { .people-grid { grid-template-columns: 1fr;} .gallery { grid-template-columns: repeat(2, 1fr);} .menu-toggle { display: inline-flex; } .menu { display: none; position: absolute; right: 1.25rem; top: 70px; background: var(--panel); border: 1px solid rgba(148,163,184,.2); border-radius: .8rem; padding: .6rem; flex-direction: column; min-width: 240px; } .menu.open { display: flex; } }
-		
-		/* Optional: ensure Lab Life tiles look like your gallery tiles */
-#lab-life .gallery-item { background: #0f141b; border-radius: 14px; overflow: hidden; }
-#lab-life .gallery-media { width: 100%; height: 100%; object-fit: cover; display: block; }
-#lab-life .gallery-caption { padding: .5rem .75rem; font-size: .9rem; color: #cfd8e3; }
-
-		
-/* Our Home (Location) section with full-bleed background */
-.location {
-  position: relative;
-  background: url("images/rfk-building.jpg") center center / cover no-repeat;
-  padding: 4rem 0;
-}
-
-/* Soft overlay to keep text readable (transparent so background shows) */
-.location::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,.70), rgba(0,0,0,.35));
-  pointer-events: none;
-}
-
-.location .container { position: relative; z-index: 1; }
-.location h2 {   text-align: center;
-  font-size: clamp(2rem, 4vw, 2.8rem); /* scales with screen size */
-  font-weight: 800;                    /* bolder */
-  color: #fff;                         /* white text for contrast */
-  text-shadow: 0 3px 8px rgba(0,0,0,.6); /* subtle shadow to pop against background */
-  margin-bottom: 1rem;}
-.location p {
-  max-width: 70ch;
-  margin: 0.5rem auto 1.5rem;
-  text-align: center;
-  font-size: clamp(1.1rem, 2.2vw, 1.2rem); /* scales with screen size */
-  font-weight: 600;                    /* bolder */
-  color: #fff;                         /* white text for contrast */
-  text-shadow:   0 2px 6px rgba(0,0,0,0.7),   /* dark glow */
-    0 0 4px rgba(0,0,0,0.5);     /* soft halo */
-  margin-bottom: 1rem;}
-
-/* Use your existing gallery cards but make the grid 2-up here */
-.location .gallery-grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  justify-items: center;   /* center items horizontally in their cell */
-  align-items: center;     /* center items vertically if cell taller */
-}
-.location .gallery-grid img {
-  display: block;
-  margin: 0 auto;          /* extra safeguard */
-  max-width: 100%;         /* keep images responsive */
-  height: auto;
-	  }
-/* Phones: stack images; avoid fixed backgrounds on mobile */
-@media (max-width: 640px) {
-  .location { 
-    background-attachment: scroll;
-    background-position: center 30%;
-  }
-  .location .gallery-grid { grid-template-columns: 1fr; }
-}
-	  
-/* =======================
-   Lab Life (final + stagger)
-   ======================= */
-#lablife-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.35rem;
-  justify-items: center;   /* center cards within their cells */
-}
-
-/* Cap each card’s width so images stay modest */
-.lablife-card {
-  width: 100%;
-  max-width: 320px;        /* tweak 280–380px to taste */
-  border-radius: 14px;
-  overflow: visible;
-  position: relative;
-  z-index: 0;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-  will-change: transform;
-}
-
-/* Make the image respect the cap and keep natural height */
-.lablife-media {
-  display: block;
-  width: 100%;
-  height: auto;            /* key: no forced height */
-  object-fit: contain;     /* no cropping */
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
-}
-
-/* Caption under the image */
-.lablife-caption {
-  margin-top: 0.45rem;
-  font-size: 0.95rem;
-  line-height: 1.35;
-  color: #cfd8e3;
-  text-align: center;
-}
-
-/* Staggered look (desktop) */
-#lablife-grid .lablife-card:nth-child(6n + 1) { transform: translateY(10px);  z-index: 1; }
-#lablife-grid .lablife-card:nth-child(6n + 2) { transform: translateY(-12px); z-index: 2; }
-#lablife-grid .lablife-card:nth-child(6n + 4) { transform: translateY(14px);  z-index: 1; }
-#lablife-grid .lablife-card:nth-child(6n + 5) { transform: translateY(-8px);  z-index: 2; }
-
-#lablife-grid .lablife-card:hover {
-  transform: translateY(-2px) scale(1.01);
-  z-index: 3;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.32);
-}
-
-/* Mobile: disable stagger for cleanliness */
-@media (max-width: 640px) {
-  #lablife-grid .lablife-card { transform: none !important; }
-}
-
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  #lablife-grid .lablife-card { transition: none; transform: none !important; }
-}
-
-
-
-.skip {
-  position: absolute;
-  left: -9999px;
-  top: auto;
-}
-.skip:focus {
-  left: 1rem;
-  top: 1rem;
-  background: #fff;
-  color: #000;
-  padding: .5rem .75rem;
-  border-radius: .5rem;
-  z-index: 9999;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-    </style>
-  </head>
-  <body>
-	  <a href="#main" class="skip">Skip to content</a>
-    <header>
-      <div class="container nav">
-        <a class="brand" href="#home" aria-label="Home">
-          <img class="logo" src="images/lablogo.png" alt="Jordan Brain Lab logo"/>
- 
-        </a>
-        <button class="menu-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">☰</button>
-        <nav id="nav-menu" class="menu" aria-label="Main navigation">
-     <a href="#research">Research</a>
-  <a href="#publications">Publications</a>
-  <a href="#people">People</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#lab-life">Lab Life</a>        <!-- NEW -->
-  <a href="#location">Our Home</a>        <!-- NEW -->
-  <a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
-
-		<section class="hero">
-			<div class="container">
-<h1>JORDAN BRAIN LAB</h1>
-				 <div class="hero-glass">
-  <p> We study how synapses, gene expression, oligodendrocytes, and myelination,
-    shape circuit development and neurodevelopmental disorders.&nbsp;</p>
-  <p>&nbsp;Albert Einstein College of Medicine • Department of Neuroscience • Bronx • NY • USA </p>
-				</div>
-<div class="cta-grid">
-	
-  <!-- Publications -->
-  <div class="cta-item">
-      <a class="btn primary" href="#publications">
-        View Our Publications
-      </a>
-      <p class="muted">
-        Explore our published work on neurons, synaptic function, oligodendrocytes, and disease.
-      </p>
-    </div>
-
-	  <!-- People -->
-    <div class="cta-item">
-      <a class="btn primary" href="#people" target="_blank" rel="noopener">
-        See our Team
-      </a>
-      <p class="muted">
-        Learn about the scientists in our team
-      </p>
-    </div>
-	
-    <!-- Rare Genetic Disorders -->
-    <div class="cta-item">
-      <a class="btn primary" href="https://www.youtube.com/watch?v=At2dfsB_0jw" target="_blank" rel="noopener">
-        Our Efforts in Rare Genetic Disorders
-      </a>
-      <p class="muted">
-        Watch a video on how our lab approaches the study of rare genetic brain disorders.
-      </p>
-    </div>
-
-  
-	  </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryen Jordan, PhD | Jordan Brain Lab | Neuroscience at Albert Einstein College of Medicine</title>
+<meta name="description" content="The Jordan Brain Lab, directed by Dr. Bryen Jordan, investigates oligodendrocytes, myelination, and neurodevelopmental disorders.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+<link rel="preload" as="image" href="images/hero-oligodendrocyte.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07090b;--ink:#eef3f3;--soft:#a9b6b8;--line:#242c2f;--teal:#4fe0c0;--paper:#f3f5f2;--pink:#11181a;
+  --head:"Red Hat Display",system-ui,sans-serif;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.025em}
+h3{font-weight:700;font-size:21px;line-height:1.25}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1320px;margin:auto;padding-inline:var(--g)}
+.band{padding-block:clamp(72px,10vw,150px)}
+.light{background:var(--paper);color:var(--pink);--soft:#51605f;--line:#d3dad6;--teal:#00806a}
+.top{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,64px)}
+.top p{color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.skip{position:fixed;left:-999px;z-index:30}.skip:focus{left:16px;top:16px}
+
+/* navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+.nav.on{background:rgb(7 9 11/.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav img{height:54px;width:auto}
+.nav nav{display:flex;gap:28px}
+.nav nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}
+.nav nav a:hover{color:var(--teal)}
+#menu{display:none;min-height:44px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:15px}
+
+/* opening */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.back{position:absolute;top:0;left:10%;width:130%;height:100%;object-fit:cover;object-position:50% 0;opacity:.24;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%);transform-origin:46% 34%;animation:drift 30s ease-in-out infinite alternate;max-width:none}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.12)}}
+.front{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:392/174;min-height:74%;object-fit:cover;object-position:43% 0;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0,rgb(7 9 11/.8) 32%,transparent 66%),linear-gradient(to bottom,rgb(7 9 11/.7),transparent 20%)}
+.hero .wrap{margin-block:0;position:relative;z-index:2;width:100%;padding-bottom:clamp(30px,5vh,60px);display:grid;gap:18px}
+.hero h1{font-weight:800;font-size:clamp(46px,9vw,136px);line-height:.92;letter-spacing:-.04em}
+.hero p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:58ch}
+.hero small{font-size:15px;color:#cfd9d9}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* focus */
+.focus{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:end}
+.focus div{display:grid;gap:18px;color:var(--soft)}
+
+/* scroll story */
+.stage{position:relative;height:min(100vh - 76px,900px);height:min(100svh - 76px,900px);min-height:600px;overflow:hidden;background:#05080b}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:max(var(--g),calc((100vw - 1320px)/2 + var(--g)));top:46%;width:min(31vw,400px);transform:translateY(-50%);opacity:0;display:grid;gap:16px;pointer-events:none}
+.cap h2{font-size:clamp(30px,3.5vw,50px)}
+.cap p{color:#c3cfd0;font-size:18px}
+.ctl{position:absolute;z-index:2;bottom:26px;left:max(var(--g),calc((100vw - 1320px)/2 + var(--g)));right:var(--g);display:flex;gap:10px;align-items:center}
+.ctl button{min-height:44px;font-size:15px;font-weight:600;color:#c3cfd0}
+#hold{padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor;min-width:88px}
+.st{position:relative;padding:0 4px;flex:0 1 130px;text-align:left}
+.st::before,.st i{content:"";position:absolute;left:0;bottom:2px;height:3px;width:100%;background:#2b3a40;border-radius:2px}
+.st i{background:var(--teal);transform-origin:0 0;transform:scaleX(0)}
+.st[aria-current=true]{color:#fff}
+.after{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:end}
+.after div{display:grid;gap:22px;justify-items:start;color:var(--soft)}
+.after .btn{color:var(--bg)}
+
+/* research */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(20px,2.4vw,36px)}
+.res article{display:grid;gap:12px;align-content:start}
+.shot{display:block;width:100%;background:#000;border-radius:6px;overflow:hidden;cursor:zoom-in}
+.res .shot{aspect-ratio:4/3}
+.shot img,.shot video{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.shot:hover img,.shot:hover video{transform:scale(1.03)}
+.res p{color:var(--soft)}
+.res a{font-weight:600;color:var(--teal);text-underline-offset:4px}
+
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px);align-items:start}
+.ppl article:first-child{grid-column:span 2;grid-row:span 2}
+.ppl img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:6px}
+.ppl h3{margin-top:14px}
+.ppl article:first-child h3{font-size:30px}
+.ppl p{color:var(--soft);font-size:16px}
+details summary{cursor:pointer;font-weight:600;color:var(--teal);padding:10px 0;min-height:44px}
+details p{padding-bottom:8px}
+.alum{margin-top:clamp(64px,8vw,110px)}
+.alum>h3{font-size:28px;margin-bottom:24px}
+.alum ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.alum li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;line-height:1.35}
+.alum img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 15%}
+.alum span{display:block;color:var(--soft);font-size:15px}
+
+/* publications */
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:1px solid var(--line)}
+.pubs b{font-family:var(--head);font-size:20px}
+.pubs p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.pubs a{color:var(--teal);font-weight:600;margin-right:16px;display:inline-block;padding:6px 0}
+.light .btn{background:var(--pink);color:var(--paper);margin-top:28px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.gal figure,.life figure{margin:0}
+.gal figure{grid-column:span 2}
+.gal figure:nth-child(1),.gal figure:nth-child(2){grid-column:span 3}
+.gal .shot{aspect-ratio:16/10}
+.gal .shot img,.gal .shot video{object-fit:cover}
+figcaption{color:var(--soft);font-size:15px;line-height:1.45;padding:10px 0 14px}
+.life{columns:3;column-gap:18px}
+.life figure{break-inside:avoid}
+
+/* news, home, join */
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line);font-size:19px}
+.news b{color:var(--teal);font-weight:600}
+.home{position:relative;background:#0a0e10 url(images/rfk-building.jpg) center/cover}
+.home::before{content:"";position:absolute;inset:0;background:rgb(7 9 11/.74)}
+.home .wrap{position:relative}
+.home .txt{columns:2;column-gap:48px;margin-bottom:44px}
+.home .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.home figure{margin:0}.home .shot{aspect-ratio:3/2}.home .shot img{object-fit:cover}.home figcaption{color:#d4dddd}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px)}
+.join ul{padding:0;margin:26px 0 0;list-style:none}
+.join li{padding:16px 0;border-top:1px solid var(--line);color:var(--soft)}.join li b{color:var(--pink)}
+form{display:grid;gap:18px;align-content:start}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea{font:inherit;font-weight:400;color:inherit;background:#fff;border:1px solid #b9c3be;border-radius:6px;padding:12px 14px;width:100%}
+textarea{min-height:150px;resize:vertical}
+form .btn{justify-self:start;margin:0!important}
+footer{padding:56px 0;color:var(--soft);font-size:15px}
+footer .logos{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:22px}footer .logos img{height:40px;width:auto}
+
+/* viewer */
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:rgb(0 0 0/.96);color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#vbox{display:grid;place-items:center;padding:64px 16px 8px;min-height:0}
+#vbox img,#vbox video{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+#vbar{display:flex;gap:16px;align-items:center;justify-content:center;padding:10px 16px 22px}
+#vcap{flex:0 1 60ch;text-align:center;font-size:16px}
+.vb{min-width:48px;height:48px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #fff8;padding:0 16px;font-weight:600;font-size:15px}
+#vclose{position:absolute;top:12px;right:16px}
+
+@media(max-width:1000px){
+  .nav nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:8px var(--g) 24px;flex-direction:column;gap:0}
+  .nav nav.open{display:flex}.nav nav a{font-size:20px;padding:12px 0}
+  .nav:has(nav.open){background:var(--bg)}
+  #menu{display:block}
+  .res,.ppl,.alum ul{grid-template-columns:repeat(2,minmax(0,1fr))}.life{columns:2}
+}
+@media(max-width:760px){
+  .focus,.after,.join,.home .two{grid-template-columns:minmax(0,1fr)}
+  .home .txt{columns:1}
+  .ctl{bottom:14px;gap:8px}.ctl button{font-size:13.5px}.st{flex:1 1 0}#hold{min-width:74px;padding:0 12px}
+  .cap{top:auto;bottom:66px;transform:none;width:auto;right:var(--g);left:var(--g);gap:8px;min-height:190px;align-content:start}
+  .cap p{font-size:16.5px;line-height:1.45}
+  .gal figure,.gal figure:nth-child(n){grid-column:span 6}
+  .pubs li,.news li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(max-width:520px){.res,.alum ul{grid-template-columns:minmax(0,1fr)}.ppl article:first-child h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.back{animation:none}.shot img,.shot video{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip btn" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#main" aria-label="Jordan Brain Lab, top of page"><img src="images/lablogo.png" alt="Jordan Brain Lab"></a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#research">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#gallery">Gallery</a><a href="#lab-life">Lab life</a><a href="#location">Our home</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <img class="back" src="images/Background.jpg" alt="">
+  <video class="front" id="film" autoplay muted loop playsinline poster="images/hero-oligodendrocyte.jpg" aria-label="Live imaging of an oligodendrocyte extending and retracting its processes"><source src="videos/hero-oligodendrocyte.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <h1>Jordan Brain Lab</h1>
+    <p>We study how synapses, gene expression, oligodendrocytes, and myelination shape circuit development and neurodevelopmental disorders.</p>
+    <div class="row"><a class="btn" href="#story">See how myelin works</a><a class="btn ghost" href="https://www.youtube.com/watch?v=At2dfsB_0jw" target="_blank" rel="noopener">Watch our rare disorders video</a></div>
+    <small>Department of Neuroscience, Albert Einstein College of Medicine, Bronx, NY</small>
   </div>
 </section>
 
-		
-<!-- Overview (goes after the hero, before Research at a Glance) -->
-<section id="overview" class="overview">
-  <div class="container">
-    <h2>Our Focus</h2>
-    <p class="overview-text">
-      The Jordan Lab investigates how cellular and molecular interactions between neurons and glia shape brain development, and how their disruption contributes to neurodevelopmental disorders (NDDs). Emerging evidence shows that many monogenic NDDs, including those caused by mutations in ANKS1B, SHANK3, SYNGAP1, and NLGN, cannot be explained by defects in a single cell type alone. For example, our work has demonstrated that ANKS1B encodes a protein with critical roles in both neurons, where it regulates synaptic plasticity, and oligodendrocytes, where it controls myelination. Disruption in either cell type produces distinct yet converging cellular, circuit, and behavioral abnormalities. A central theme of our research is that only by defining how different brain cell types interact to drive NDDs can we uncover the true mechanisms of disease and develop effective, targeted therapies.
-    </p>
+<section class="band"><div class="wrap focus">
+  <h2>Brain disorders rarely come down to one type of cell</h2>
+  <div>
+    <p>The Jordan Lab investigates how cellular and molecular interactions between neurons and glia shape brain development, and how their disruption contributes to neurodevelopmental disorders (NDDs). Emerging evidence shows that many monogenic NDDs, including those caused by mutations in <em>ANKS1B</em>, <em>SHANK3</em>, <em>SYNGAP1</em>, and <em>NLGN</em>, cannot be explained by defects in a single cell type alone.</p>
+    <p>Our work has demonstrated that <em>ANKS1B</em> encodes a protein with critical roles in both neurons, where it regulates synaptic plasticity, and oligodendrocytes, where it controls myelination. Only by defining how different brain cell types interact can we uncover the true mechanisms of disease and develop effective, targeted therapies.</p>
   </div>
-</section>
-		
-		
+</div></section>
 
-
-<section id="research" class="section container">
-  <h2>Research at a Glance</h2>
-  <div id="glance-grid" class="glance-grid" role="list" aria-live="polite">
-    <article class="card" role="listitem">
-      <p class="muted">Loading research…</p>
-    </article>
+<section class="story" id="story" aria-label="Why myelin matters, a looping animation">
+  <div class="stage">
+    <canvas id="cv" role="img" aria-label="Two neurons send signals to a third. An oligodendrocyte wraps the longer axon in myelin, and the signals then arrive together and make the third neuron fire."></canvas>
+    <div class="cap"><h2>Two signals leave together</h2><p>One axon is longer, so its signal arrives late. Each one nudges the receiving neuron, but neither is enough to make it fire.</p></div>
+    <div class="cap"><h2>An oligodendrocyte reaches out</h2><p>It extends its processes toward the active axon and makes contact.</p></div>
+    <div class="cap"><h2>It wraps the axon</h2><p>Seen in cross-section, its membrane winds around the axon, layer under layer, and packs down into myelin.</p></div>
+    <div class="cap"><h2>Now the signals arrive together</h2><p>Myelin speeds up the longer route. The two signals add up, cross the threshold, and the neuron fires.</p></div>
+    <div class="ctl"><button id="hold">Pause</button><button class="st">Too late<i></i></button><button class="st">Contact<i></i></button><button class="st">Wrapping<i></i></button><button class="st">In step<i></i></button></div>
   </div>
 </section>
 
- <section id="people" class="section container">
-  <h2>People</h2>
-  <div id="people-grid" class="people-grid"></div>
-</section>
+<section class="band"><div class="wrap after">
+  <h2>What happens when wrapping goes wrong?</h2>
+  <div><p>We found that AIDA-1, the protein encoded by <em>ANKS1B</em>, regulates social behaviors by controlling oligodendrocyte function. We are asking how widely disrupted myelination contributes to autism and other neurodevelopmental disorders.</p>
+  <a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38129387/" target="_blank" rel="noopener">Read the study</a></div>
+</div></section>
 
-  <section id="publications" class="section container">
-  <h2>Publications</h2>
-	  <div class="pub-scroll">
-  <div id="pub-list" aria-live="polite">
-    <p class="muted">Loading publications…</p>
+<section class="band" id="research" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2>Research at a glance</h2></div><div class="res" id="res"></div>
+</div></section>
+
+<section class="band light" id="people"><div class="wrap">
+  <div class="top"><h2>People</h2></div><div class="ppl" id="ppl"></div>
+  <div class="alum"><h3>Previous lab members</h3><ul id="alum"></ul></div>
+</div></section>
+
+<section class="band light" id="publications" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2>Publications</h2></div><ol class="pubs" id="pubs"></ol><button class="btn" id="more" hidden></button>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="top"><h2>Under the microscope</h2><p>Select any image or video to see it full screen.</p></div><div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="news" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2>News</h2></div>
+  <ul class="news">
+    <li><b>Aug 2025</b>Congratulations to Annie for presenting at the ISN-ASN 2025 Autism public forum!</li>
+    <li><b>Jul 2025</b>Congratulations to Jenny for completing the Advanced Techniques in Molecular Neuroscience at Cold Spring Harbor!</li>
+    <li><b>Jan 2025</b>Sonu recorded from noncanonical neuron-OPC synapses!</li>
+  </ul>
+</div></section>
+
+<section class="band light" id="lab-life"><div class="wrap">
+  <div class="top"><h2>Lab life</h2></div><div class="life" id="life"></div>
+</div></section>
+
+<section class="band home" id="location"><div class="wrap">
+  <div class="top"><h2>Our home: the historic Rose F. Kennedy Building</h2></div>
+  <div class="txt"><p>In the early 1960s, President John F. Kennedy called for a national effort to improve understanding and treatment of intellectual and developmental disabilities. His vision led to the creation of federally funded research and clinical centers across the country. Albert Einstein College of Medicine was chosen as one of these sites, and in 1966, Rose and Robert Kennedy joined the groundbreaking for the new center that would bear Rose Kennedy’s name. When the building opened its doors in 1970, it became a home for pioneering basic science and clinical programs focused on bridging research on the developing brain with care for children and families. From its earliest days, the Kennedy Building embodied a spirit of discovery linked directly to service, ensuring that research was grounded in the realities of the affected individuals and their families. Today, we carry forward that legacy through cutting-edge neuroscience, genetics, and clinical innovation, committed to the same mission that inspired President Kennedy: to bring hope and progress to individuals with developmental disabilities and their communities.</p></div>
+  <div class="two">
+    <figure><button class="shot" data-cap="In 1961, JFK issues the first push to advance understanding and treatment of intellectual disabilities"><img src="images/jfk-founding.jpg" alt="Historical photo of President Kennedy" loading="lazy"></button><figcaption>In 1961, JFK issues the first push to advance understanding and treatment of intellectual disabilities</figcaption></figure>
+    <figure><button class="shot" data-cap="Rose and Robert Kennedy attend the groundbreaking of the Kennedy Center at the Albert Einstein College of Medicine"><img src="images/kennedy-founders.jpg" alt="Historical photo of the Kennedy family at Einstein" loading="lazy"></button><figcaption>Rose and Robert Kennedy attend the groundbreaking of the Kennedy Center at the Albert Einstein College of Medicine</figcaption></figure>
   </div>
-	</div>
-</section>
-		<section id="alumni" class="section container">
-  <h2>Previous Lab Members</h2>
-  <div id="alumni-grid" class="alumni-grid" aria-live="polite">
-    <p class="muted">Loading alumni…</p>
+</div></section>
+
+<section class="band light" id="contact"><div class="wrap join">
+  <div><h2>Join us</h2><p style="margin-top:20px">We welcome curious, rigorous scientists at all stages. To apply, email your CV and a brief statement of interests.</p>
+    <ul><li><b>Postdocs.</b> Experience in glia biology, imaging, or proteomics is a plus.</li><li><b>PhD students.</b> Rotations available in neuron–glia signaling and myelination.</li><li><b>Research staff.</b> Cell culture and mouse experience helpful.</li></ul></div>
+  <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form">
+    <h2>Contact</h2>
+    <input type="hidden" name="form-name" value="contact"><p hidden><label>Don’t fill this out: <input name="bot-field"></label></p>
+    <label>Name<input id="f1" name="name" autocomplete="name" required></label>
+    <label>Email<input id="f2" type="email" name="email" autocomplete="email" required></label>
+    <label>Message<textarea id="f3" name="message" required></textarea></label>
+    <button class="btn" type="submit">Send message</button><p id="fnote" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="logos">
+    <a href="https://einsteinmed.edu" target="_blank" rel="noopener"><img src="images/albert_einstein_college_of_medicine_logo.jpg" alt="Albert Einstein College of Medicine"></a>
+    <a href="https://www.ninds.nih.gov/" target="_blank" rel="noopener"><img src="images/NIHNINDS.jpg" alt="National Institute of Neurological Disorders and Stroke"></a>
+    <a href="https://www.sfari.org/" target="_blank" rel="noopener"><img src="images/simonsfoundation.jpg" alt="Simons Foundation"></a>
   </div>
-</section>
+  <p>© <span id="yr"></span> Jordan Lab, Einstein Neuroscience. Supported by NIH and foundations. Views are those of the authors and do not necessarily represent the views of the NIH.</p>
+</div></footer>
 
-      <section id="news" class="section container">
-        <h2>News</h2>
-        <ul class="list">
-          <li><strong>Aug 2025:</strong> Congratulations to Annie for presenting at the ISN-ASN 2025 Autism public forum!</li>
-          <li><strong>Jul 2025:</strong> Congratulations to Jenny for completing the Advanced Techniques in Molecular Neuroscience at Cold Spring Harbor! </li>
-          <li><strong>Jan 2025:</strong> Sonu recorded from noncanonical neuron-OPC synapses!</li>
-        </ul>
-      </section>
-
-     <section id="gallery" class="section container">
-  <h2>Gallery</h2>
-  <div id="gallery-grid" class="gallery-grid" aria-live="polite">
-    <p class="muted">Loading gallery…</p>
-  </div>
-</section>
-
-		<section id="location" class="location section">
-  <div class="container">
-    <h2>Our Home: The Historic Rose F. Kennedy Building</h2>
-    <p>In the early 1960s, President John F. Kennedy called for a national effort to improve understanding and treatment of intellectual and developmental disabilities. His vision led to the creation of federally funded research and clinical centers across the country. Albert Einstein College of Medicine was chosen as one of these sites, and in 1966, Rose and Robert Kennedy joined the groundbreaking for the new center that would bear Rose Kennedy’s name. When the building opened its doors in 1970, it became a home for pioneering basic science and clinical programs focused on bridging research on the developing brain with care for children and families. 
-      From its earliest days, the Kennedy Building embodied a spirit of discovery linked directly to service, ensuring that research was grounded in the realities of the affected individuals and their families. Today, we carry forward that legacy through cutting-edge neuroscience, genetics, and clinical innovation, committed to the same mission that inspired President Kennedy: to bring hope and progress to individuals with developmental disabilities and their communities. </p>
-<div class="gallery-grid">
-  <figure class="gallery-item">
-        <img src="images/jfk-founding.jpg" alt="Historical photo of Kennedy family at Einstein" class="gallery-media">
-        <figcaption class="gallery-caption">In 1961, JFK issues the first push to advance understanding and treatment of intellectual disabilities</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="images/kennedy-founders.jpg" alt="Historical photo of Kennedy family at Einstein" class="gallery-media">
-        <figcaption class="gallery-caption">Rose and Robert Kennedy attend the groundbreaking of the Kennedy Center at the Albert Einstein College of Medicine</figcaption>
-      </figure>
-</div>
-  </div>
-
-</section>
-		
-<section id="lab-life" class="section">
-  <div class="container">
-    <h2>Lab Life</h2>
-    <div id="lablife-grid" aria-live="polite"></div>
-  </div>
-</section>
-
-
-      <section id="join" class="section container">
-        <h2>Join Us</h2>
-        <p>We welcome curious, rigorous scientists at all stages. To apply, email your CV and a brief statement of interests.</p>
-        <ul class="list">
-          <li><strong>Postdocs:</strong> Experience in glia biology, imaging, or proteomics is a plus.</li>
-          <li><strong>PhD students:</strong> Rotations available in neuron–glia signaling and myelination.</li>
-          <li><strong>Research staff:</strong> Cell culture and mouse experience helpful.</li>
-        </ul>
-      </section>
-
-      <section id="contact" class="section container">
-        <h2>Contact</h2>
-        <p class="muted">Department of Neuroscience, Albert Einstein College of Medicine, Bronx, NY</p>
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-  <!-- Netlify needs this hidden field -->
-  <input type="hidden" name="form-name" value="contact">
-  <!-- Honeypot (invisible to humans) -->
-  <p hidden>
-    <label>Don’t fill this out: <input name="bot-field"></label>
-  </p>
-
-  <label>
-    Name
-    <input type="text" name="name" required>
-  </label>
-  <label>
-    Email
-    <input type="email" name="email" required>
-  </label>
-  <label>
-    Message
-    <textarea name="message" required></textarea>
-  </label>
-  <button class="btn primary" type="submit">Send message</button>
-</form>
-
-
-      </section>
-    </main>
-<footer>
-  <div class="container">
-  <div style="margin-bottom:1rem;">
-  <a href="https://einsteinmed.edu" target="_blank" rel="noopener">
-    <img src="images/albert_einstein_college_of_medicine_logo.jpg" 
-         alt="Albert Einstein College of Medicine logo" 
-         style="height:40px;margin-right:20px;">
-  </a>
-
-  <a href="https://www.ninds.nih.gov/" target="_blank" rel="noopener">
-    <img src="images/NIHNINDS.jpg" 
-         alt="NIH National Institute of Neurological Disorders and Stroke (NINDS) logo" 
-         style="height:40px;margin-right:20px;">
-  </a>
-
-  <a href="https://www.sfari.org/" target="_blank" rel="noopener">
-    <img src="images/simonsfoundation.jpg" 
-         alt="Simons Foundation Autism Research Initiative (SFARI) logo" 
-         style="height:40px">
-  </a>
-</div>
-
-    <div>© <span id="year"></span> JordanLab • Einstein Neuroscience</div>
-    <div class="muted" style="margin-top:.5rem">
-      Supported by NIH and foundations. Views are those of the authors and do not necessarily represent the views of the NIH.
-    </div>
-  </div>
-</footer>
-
-
-    <script>
-      // Mobile menu toggle
-      const toggle = document.querySelector('.menu-toggle');
-      const menu = document.getElementById('nav-menu');
-      toggle?.addEventListener('click', () => {
-        const open = menu.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      // Smooth scroll for same-page links
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          const href = a.getAttribute('href');
-          if (href && href.length > 1) {
-            e.preventDefault();
-            document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-            menu.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-			
-          }
-        });
-      });
-      // Year
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-    
-    </script>
-	  
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const grid = document.getElementById('people-grid');
-  if (!grid) return;
-
-  const esc = s => String(s || '').replace(/[&<>"']/g, m =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
-  ));
-
-  const altText = (p) => {
-    const a = (p.alt || '').trim();
-    if (a) return a;
-    if (p.name && String(p.name).trim()) return `${p.name} portrait`;
-    return 'Lab member portrait';
-  };
-
-  fetch('people/people.json?v=' + Date.now())
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(list => {
-      grid.innerHTML = '';
-      list.forEach(p => {
-        const src = p.img ? String(p.img) : 'images/placeholder.jpg';
-        const card = document.createElement('article');
-        card.className = 'person';
-        card.setAttribute('aria-label', `${p.name || 'Lab member'}${p.role ? ', ' + p.role : ''}`);
-
-        card.innerHTML = `
-  <div class="person-media">
-    <img src="${esc(src)}" alt="${esc(altText(p))}" loading="lazy">
-    ${p.bio ? `<div class="person-overlay">${esc(p.bio)}</div>` : ''}
-  </div>
-  <div class="p-name">${esc(p.name || '')}</div>
-  <div class="p-role">${esc(p.role || '')}</div>
-  ${p.interest ? `<div class="p-interest">${esc(p.interest)}</div>` : ''}
-  ${p.bio ? `<button type="button" class="bio-toggle" aria-expanded="false">Bio</button>` : ''}
-`;
-        grid.appendChild(card);
-      });
-
-      if (!list.length) grid.innerHTML = '<p class="muted">No lab members listed yet.</p>';
-      document.dispatchEvent(new CustomEvent('people:rendered'));
-    })
-    .catch(err => {
-      console.error('people.json error:', err);
-      grid.innerHTML = '<p class="muted">Could not load lab members.</p>';
-    });
-});
-</script>
-
-	  <script>
-(function () {
-  const isTouch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if (!isTouch) return;
-
-  function setupMobileBios() {
-    // Ensure scroll wrapper exists for long bios
-    document.querySelectorAll('.person .person-overlay').forEach(ov => {
-      if (!ov.querySelector('.p-bio')) {
-        const wrap = document.createElement('div');
-        wrap.className = 'p-bio';
-        while (ov.firstChild) wrap.appendChild(ov.firstChild);
-        ov.appendChild(wrap);
-      }
-      ov.setAttribute('role', 'dialog');
-      ov.setAttribute('aria-hidden', 'true');
-    });
-
-    // Add Bio buttons and wire up toggles
-    document.querySelectorAll('.person').forEach(card => {
-      const overlay = card.querySelector('.person-overlay');
-      const media   = card.querySelector('.person-media');
-      if (!overlay) return;
-
-      // Avoid duplicates if re-run
-      if (!card.querySelector('.bio-toggle')) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'bio-toggle';
-        btn.textContent = 'Bio';
-        btn.setAttribute('aria-expanded', 'false');
-        card.appendChild(btn);
-
-        const closeOverlay = () => {
-          card.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-          overlay.setAttribute('aria-hidden', 'true');
-        };
-
-        // Toggle via button
-        btn.addEventListener('click', () => {
-          const open = !card.classList.contains('is-open');
-          document.querySelectorAll('.person.is-open').forEach(p => p.classList.remove('is-open'));
-          card.classList.toggle('is-open', open);
-          btn.setAttribute('aria-expanded', String(open));
-          overlay.setAttribute('aria-hidden', String(!open));
-        });
-
-        // Optional: also allow tapping the picture to open/close
-        media?.addEventListener('click', () => btn.click());
-
-        // Tap outside to close
-        overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) closeOverlay();
-        });
-      }
-    });
-  }
-
-  // Run after people have been rendered
-  document.addEventListener('people:rendered', setupMobileBios);
-
-  // Safety: if the list was already rendered (e.g., fast network), run on DOM ready
-  if (document.readyState !== 'loading') {
-    // small microtask to ensure appended nodes exist
-    queueMicrotask(setupMobileBios);
-  } else {
-    document.addEventListener('DOMContentLoaded', () => queueMicrotask(setupMobileBios));
-  }
-})();
-</script>
-	  
-	  <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const grid = document.getElementById('people-grid');
-  if (!grid) return;
-
-  // Delegate clicks to one handler — robust even if cards render later
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.bio-toggle');
-    if (!btn) return;
-
-    const card = btn.closest('.person');
-    const overlay = card?.querySelector('.person-overlay');
-    if (!overlay) return;
-
-    // Ensure scrollable wrapper exists (long bios on phones)
-    if (!overlay.querySelector('.p-bio')) {
-      const wrap = document.createElement('div');
-      wrap.className = 'p-bio';
-      while (overlay.firstChild) wrap.appendChild(overlay.firstChild);
-      overlay.appendChild(wrap);
-    }
-
-    const isOpen = card.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', String(isOpen));
-    overlay.setAttribute('aria-hidden', String(!isOpen));
-  });
-
-  // Optional: close when tapping outside the overlay
-  grid.addEventListener('click', (e) => {
-    const openCard = grid.querySelector('.person.is-open');
-    if (!openCard) return;
-    const clickedInside = e.target.closest('.person') === openCard;
-    const clickedBtn = e.target.closest('.bio-toggle');
-    if (!clickedInside && !clickedBtn) {
-      openCard.classList.remove('is-open');
-      const btn = openCard.querySelector('.bio-toggle');
-      const overlay = openCard.querySelector('.person-overlay');
-      btn?.setAttribute('aria-expanded', 'false');
-      overlay?.setAttribute('aria-hidden', 'true');
-    }
-  });
-
-  // Optional: allow Escape to close
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const openCard = grid.querySelector('.person.is-open');
-    if (!openCard) return;
-    openCard.classList.remove('is-open');
-    const btn = openCard.querySelector('.bio-toggle');
-    const overlay = openCard.querySelector('.person-overlay');
-    btn?.setAttribute('aria-expanded', 'false');
-    overlay?.setAttribute('aria-hidden', 'true');
-  });
-});
-</script>
-
-
+<dialog id="view" aria-label="Full-screen viewer"><button class="vb" id="vclose">Close</button><div id="vbox"></div><div id="vbar"><button class="vb" id="vprev">Back</button><p id="vcap"></p><button class="vb" id="vnext">Next</button></div></dialog>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const escapeHTML = s => String(s || '').replace(/[&<>"']/g, m =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
-  ));
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const it=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const get=(f,el,fn)=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(fn).catch(e=>{console.error(f,e);el.textContent='This section could not load.'});
+$('yr').textContent=new Date().getFullYear();
 
-  fetch('publications.json?v=' + Date.now())   // cache-bust while editing
-    .then(res => {
-      if (!res.ok) throw new Error('Network not ok: ' + res.status);
-      return res.json();
-    })
-    .then(items => {
-      // sort newest → oldest (by year; if years equal, keep order)
-      items.sort((a, b) => (b.year || 0) - (a.year || 0));
+/* navigation */
+const links=$('links'),menu=$('menu');
+const setMenu=o=>{links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!links.classList.contains('open'));
+links.onclick=()=>setMenu(false);
+const navBg=()=>$('nav').classList.toggle('on',scrollY>innerHeight*.6);
+addEventListener('scroll',navBg,{passive:true});navBg();
 
-      const list = document.getElementById('pub-list');
-      list.innerHTML = '';
-
-      items.forEach(p => {
-        const title   = escapeHTML(p.title);
-        const authors = escapeHTML(p.authors);
-        const venue   = escapeHTML(p.venue);
-        const year    = escapeHTML(p.year);
-
-        const pmid  = p.pmid  ? String(p.pmid).trim()  : '';
-        const pmcid = p.pmcid ? String(p.pmcid).trim() : '';
-        const doi   = p.doi   ? String(p.doi).trim()   : '';
-
-        const links = [
-          pmid  ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${pmid}/" target="_blank" rel="noopener">PMID:${pmid}</a>` : '',
-          pmcid ? `<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${pmcid}/" target="_blank" rel="noopener">PMCID:${pmcid}</a>` : '',
-          doi   ? `<a href="https://doi.org/${encodeURIComponent(doi)}" target="_blank" rel="noopener">DOI</a>` : ''
-        ].filter(Boolean).join(' · ');
-
-        const el = document.createElement('div');
-        el.className = 'pub';
-        el.innerHTML = `
-          <div class="title">${title}</div>
-          <div class="meta">${authors}. <em>${venue}</em> (${year}). ${links}</div>
-        `;
-        list.appendChild(el);
-      });
-
-      if (!items.length) {
-        list.innerHTML = '<p class="muted">No publications to display.</p>';
-      }
-    })
-    .catch(err => {
-      console.error('Failed to load publications.json:', err);
-      const list = document.getElementById('pub-list');
-      if (list) list.innerHTML = '<p class="muted">Could not load publications.</p>';
-    });
+/* content lists: the same files the current site uses */
+get('research/research_glance.json',$('res'),a=>$('res').innerHTML=a.map(r=>`<article><button class="shot" data-cap="${esc(r.title.replace(/\*/g,''))}"><img src="${esc(r.img)}" alt="" loading="lazy"></button><h3>${it(r.title)}</h3><p>${it(r.summary)}</p>${r.pmid?`<p><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(r.pmid)}/" target="_blank" rel="noopener">Read the paper</a></p>`:''}</article>`).join(''));
+get('people/people.json',$('ppl'),a=>$('ppl').innerHTML=a.map(p=>`<article><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><h3>${esc(p.name)}</h3><p><b>${esc(p.role)}</b></p>${p.interest?`<p>${esc(p.interest)}</p>`:''}${p.bio?`<details><summary>About ${esc(p.name.split(' ')[0])}</summary><p>${esc(p.bio)}</p></details>`:''}</article>`).join(''));
+get('alumni.json',$('alum'),a=>$('alum').innerHTML=a.map(p=>`<li><img src="${esc(p.img)}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><span>${esc([p.position,p.location].map(s=>(s||'').trim()).filter(Boolean).join(', '))}</span></div></li>`).join(''));
+get('publications.json',$('pubs'),a=>{
+  a.sort((x,y)=>(y.year||0)-(x.year||0));
+  const row=p=>`<li><b>${esc(p.year)}</b><div><h3>${esc(p.title)}</h3><p>${esc(p.authors)}</p><p><em>${esc(p.venue)}</em></p>${p.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid)}/" target="_blank" rel="noopener">PubMed</a>`:''}${p.pmcid?`<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${encodeURIComponent(p.pmcid)}/" target="_blank" rel="noopener">Free full text</a>`:''}${p.doi?`<a href="https://doi.org/${encodeURI(p.doi)}" target="_blank" rel="noopener">DOI</a>`:''}</div></li>`;
+  $('pubs').innerHTML=a.slice(0,6).map(row).join('');
+  if(a.length>6){$('more').hidden=false;$('more').textContent=`Show all ${a.length} publications`;$('more').onclick=()=>{$('pubs').innerHTML=a.map(row).join('');$('more').hidden=true}}
 });
-</script>
-	<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const escapeHTML = s => String(s || '').replace(/[&<>"']/g, m =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
-  ));
-
-	  // NEW: allow *italic* markdown safely
-  const summaryToHTML = (s) => {
-    const raw = String(s || '');
-    // convert *…* to <em>…</em>
-    const withEm = raw.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    // escape everything…
-    const escaped = escapeHTML(withEm);
-    // …then unescape only the <em> tags we just created
-    return escaped.replace(/&lt;\/?em&gt;/g, t => t.replace('&lt;','<').replace('&gt;','>'));
-  };
-	
-  const grid = document.getElementById('glance-grid');
-  fetch('research/research_glance.json?v=' + Date.now())
-    .then(r => {
-      if (!r.ok) throw new Error('Network ' + r.status);
-      return r.json();
-    })
-    .then(items => {
-      grid.innerHTML = '';
-      items.forEach(item => {
-        const pmid = item.pmid ? String(item.pmid).trim() : '';
-        const href = pmid
-          ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
-          : '';
-        // only cards with a paper are links
-        const open = href ? `<a href="${href}" target="_blank" rel="noopener">` : '<div>';
-        const close = href ? '</a>' : '</div>';
-
-        const card = document.createElement('article');
-        card.className = 'glance-card';
-        card.setAttribute('role', 'listitem');
-
-        card.innerHTML = `
-          ${open}
-            <div class="glance-media" aria-hidden="true">
-              <img src="${escapeHTML(item.img || 'images/placeholder.jpg')}" alt="">
-              <div class="glance-overlay"></div>
-            </div>
-            <div class="glance-body">
-              <div class="glance-title">${summaryToHTML(item.title)}</div>
-              <div class="glance-meta">${pmid ? 'PMID: ' + pmid : ''}</div>
-              ${item.summary ? `<p class="glance-summary">${summaryToHTML(item.summary)}</p>` : ''}
-            </div>
-          ${close}
-        `;
-        grid.appendChild(card);
-      });
-
-      if (!items.length) {
-        grid.innerHTML = '<article class="card"><p class="muted">No research items available.</p></article>';
-      }
-    })
-    .catch(err => {
-      console.error('Failed to load research_glance.json:', err);
-      grid.innerHTML = '<article class="card"><p class="muted">Could not load research items.</p></article>';
-    });
+const play=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!still?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});
+get('gallery.json',$('gal'),a=>{
+  const v=a.filter(x=>x.type==='video'),i=a.filter(x=>x.type!=='video');
+  $('gal').innerHTML=[...v.slice(0,2),...i,...v.slice(2)].map(g=>`<figure><button class="shot" data-cap="${esc(g.caption)}" aria-label="Open full screen: ${esc(g.caption)}">${g.type==='video'?`<video muted loop playsinline preload="metadata" poster="${esc(g.poster)}">${g.sources.map(s=>`<source src="${esc(s.src)}" type="${esc(s.type)}">`).join('')}</video>`:`<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`}</button><figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
+  $('gal').querySelectorAll('video').forEach(x=>play.observe(x));
 });
+get('lab-life.json',$('life'),a=>$('life').innerHTML=a.map(g=>`<figure><button class="shot" data-cap="${esc(g.caption)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></button><figcaption>${esc(g.caption)}</figcaption></figure>`).join(''));
+
+/* full-screen viewer */
+const view=$('view');let set=[],at=0;
+const show=n=>{at=(n+set.length)%set.length;const b=set[at],m=b.querySelector('img,video').cloneNode(true);m.removeAttribute('loading');
+  if(m.tagName==='VIDEO'){m.controls=true;m.preload='auto';m.muted=true}
+  $('vbox').replaceChildren(m);$('vcap').textContent=b.dataset.cap||'';if(m.play&&!still)m.play().catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;set=[...b.closest('section').querySelectorAll('.shot')];view.showModal();show(set.indexOf(b))});
+$('vclose').onclick=()=>view.close();$('vprev').onclick=()=>show(at-1);$('vnext').onclick=()=>show(at+1);
+$('vbox').onclick=e=>{if(e.target===$('vbox'))view.close()};
+view.onclose=()=>$('vbox').replaceChildren();
+view.onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
+
+/* contact form only works on the real site */
+$('form').onsubmit=e=>{if(!/(^|\.)jordanbrainlab\.org$/.test(location.hostname)){e.preventDefault();$('fnote').textContent='This is a preview, so nothing was sent.'}};
+
+/* ---------- scroll story ---------- */
+const cv=$('cv'),c=cv.getContext('2d'),story=$('story'),caps=[...document.querySelectorAll('.cap')];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),sm=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+const COL={a:['#ffb3a0','#e8745f','#8d3a30'],b:['#c3ccff','#8593ec','#3b4494'],r:['#fff3cf','#e2cd92','#86713d'],o:['#a5fbe4','#35cfae','#0d6656']};
+let W=0,H=0,phone=false;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;phone=W<=760;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);kick()};
+/* seeded branches, so every frame draws the same cell */
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const branch=(x,y,a,l,w,n,r,out=[])=>{const b=a+(r()-.5)*.7,x2=x+Math.cos(b)*l,y2=y+Math.sin(b)*l;
+  out.push([x,y,x+Math.cos(a)*l*.5,y+Math.sin(a)*l*.5,x2,y2,w]);if(n>0){branch(x2,y2,b-.25-r()*.4,l*.72,w*.62,n-1,r,out);branch(x2,y2,b+.25+r()*.4,l*.72,w*.62,n-1,r,out)}return out};
+const cell=(x,y,R,dirs,l,w,n,seed)=>{const r=rng(seed);return{x,y,R,br:dirs.flatMap(a=>branch(x+Math.cos(a)*R*.75,y+Math.sin(a)*R*.75,a,l,w,n,r))}};
+const A=cell(170,170,50,[-2.8,-2.1,-1.4,2.5,1.8],58,11,2,7),B=cell(120,560,50,[-2.7,-1.9,2.9,2.1,1.3],54,11,2,21),
+      R=cell(800,370,60,[-2.5,-1.7,-.9,2.6,1.7],56,12,2,33),O=cell(420,438,38,[-2.6,-1.6,-.6,.1,3],44,7,2,55);
+const bez=(P,t)=>{const u=1-t;return[0,1].map(i=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i])};
+const path=P=>{const L=[[...P[0],0]];let d=0;for(let i=1;i<=160;i++){const q=bez(P,i/160),o=L[i-1];d+=Math.hypot(q[0]-o[0],q[1]-o[1]);L.push([...q,d])}return L};
+const PA=path([[210,185],[400,215],[560,270],[742,345]]),PB=path([[160,585],[330,760],[600,690],[748,408]]),PR=path([[850,390],[930,430],[960,560],[985,790]]);
+const on=(L,t)=>{const d=cl(t)*L[160][2];let i=1;while(i<160&&L[i][2]<d)i++;const a=L[i-1],b=L[i],k=(d-a[2])/(b[2]-a[2]||1);return[mix(a[0],b[0],k),mix(a[1],b[1],k)]};
+const trace=(L,t0=0,t1=1)=>{c.beginPath();for(let i=0;i<=40;i++){const q=on(L,mix(t0,t1,i/40));i?c.lineTo(...q):c.moveTo(...q)}};
+const line=(w,s)=>{c.lineWidth=w;c.strokeStyle=s;c.stroke()};
+const SH=[[.27,.47],[.52,.72]];                       /* two sheaths on the long axon */
+const ball=(x,y,r,k)=>{const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);g.addColorStop(0,k[0]);g.addColorStop(.55,k[1]);g.addColorStop(1,k[2]);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+const drawCell=(q,k,s=1)=>{c.lineCap='round';for(const pass of[0,1])for(const b of q.br){c.beginPath();const f=(x,y)=>[q.x+(x-q.x)*s,q.y+(y-q.y)*s];c.moveTo(...f(b[0],b[1]));c.quadraticCurveTo(...f(b[2],b[3]),...f(b[4],b[5]));line(b[6]*(pass?.45:1)*Math.max(s,.2),pass?k[1]:k[2])}
+  ball(q.x,q.y,q.R*s,k);ball(q.x+q.R*.08*s,q.y+q.R*.08*s,q.R*.42*s,['#8f7cc4','#5a4790','#33265c'])};
+const glow=(x,y,r,a=1)=>{c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,220,${a})`);g.addColorStop(.22,`rgba(255,214,110,${a*.75})`);g.addColorStop(1,'rgba(255,170,40,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.restore()};
+const tag=(s,x,y,al='left',px=17)=>{c.font=`600 ${px}px "Red Hat Text",system-ui,sans-serif`;c.textAlign=al;c.lineJoin='round';c.lineWidth=px*.35;c.strokeStyle='rgba(6,10,13,.75)';c.strokeText(s,x,y);c.fillStyle='#eef5f5';c.fillText(s,x,y)};
+
+/* when each signal arrives, in scene time 0..1 */
+const T0=.08,TA=.46,TB=.78;
+const myelinPos=u=>{/* long axon with sheaths: slow on bare membrane, fast under myelin, same arrival as the short one */
+  const parts=[[0,.27,1],[.27,.47,.22],[.47,.52,1],[.52,.72,.22],[.72,1,1]],tot=parts.reduce((s,q)=>s+(q[1]-q[0])*q[2],0);let d=cl(u)*tot;
+  for(const[a,b,k]of parts){const n=(b-a)*k;if(d<=n)return a+d/k;d-=n}return 1};
+const bump=(u,t,h)=>u<t?0:h*(1-Math.exp(-(u-t)/.018))*Math.exp(-(u-t)/.09);
+const volt=(u,done)=>{const v=bump(u,TA,.5)+bump(u,done?TA:TB,.5);const s=done?Math.exp(-(((u-TA-.045)/.014)**2))*1.15-Math.exp(-(((u-TA-.1)/.03)**2))*.22:0;return v*(done&&u>TA+.045?.35:1)+s};
+const chart=(u,done,al)=>{if(al<=0)return;c.save();c.globalAlpha=al;const x=phone?560:640,y=60,w=phone?400:330,h=130,Y=v=>y+h-18-v*72;
+  tag('Receiving neuron',x,y-14,'left',phone?26:17);c.setLineDash([5,6]);c.beginPath();c.moveTo(x,Y(.68));c.lineTo(x+w,Y(.68));line(1.5,'#8fa0a3');c.setLineDash([]);
+  tag('firing threshold',x+w,Y(.68)-8,'right',phone?22:14);
+  c.beginPath();for(let i=0;i<=200;i++){const k=i/200;if(k>u)break;const q=[x+k*w,Y(volt(k,done))];i?c.lineTo(...q):c.moveTo(...q)}c.lineJoin='round';line(3,'#ffd66e');c.restore()};
+
+/* circuit view */
+function circuit(p){
+  const u=seg(p,.02,.23),v=seg(p,.78,.97),done=p>.5,near=sm(seg(p,.22,.31)),touch=sm(seg(p,.29,.36)),sheath=sm(seg(p,.44,.64));
+  const ax=(L,k,w)=>{trace(L);line(w+5,k[2]);trace(L);line(w,k[1]);trace(L);line(w*.3,k[0])};
+  c.lineCap='round';ax(PR,COL.r,11);ax(PA,COL.a,9);ax(PB,COL.b,9);
+  drawCell(A,COL.a);drawCell(B,COL.b);drawCell(R,COL.r);
+  for(const[L,k]of[[PA,COL.a],[PB,COL.b]])ball(...on(L,1),10,k);
+  /* oligodendrocyte */
+  if(near>0){c.save();c.globalAlpha=near;
+    SH.forEach(([a,b],i)=>{const m=(a+b)/2,[x,y]=on(PB,m),sx=O.x+(i?20:-16),sy=O.y+26,ex=mix(sx,x,touch),ey=mix(sy,y,touch);
+      for(const pass of[0,1]){c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(mix(sx,ex,.3),mix(sy,ey,.75),ex,ey);line(pass?6:12,COL.o[pass?1:2])}
+      const h=(b-a)/2*Math.max(sheath,.001);
+      if(sheath>0){c.lineCap='round';trace(PB,m-h,m+h);line(mix(12,32,sheath),COL.o[2]);trace(PB,m-h,m+h);line(mix(9,25,sheath),COL.o[1]);c.save();c.translate(-2,-6*sheath);trace(PB,m-h,m+h);line(5*sheath,COL.o[0]);c.restore()}});
+    drawCell(O,COL.o,mix(.6,1,near));c.restore()}
+  /* signals */
+  const sig=(L,t)=>{if(t>0&&t<1){const q=on(L,t);glow(...q,44);glow(...q,17)}};
+  if(!done){sig(PA,(u-T0)/(TA-T0));sig(PB,(u-T0)/(TB-T0));
+    for(const[L,t]of[[PA,TA],[PB,TB]])if(u>t)glow(...on(L,1),60,Math.exp(-(u-t)/.06)*.8)}
+  else{const k=(v-T0)/(TA-T0);sig(PA,k);sig(PB,k<=0?0:k>=1?1:myelinPos(k));
+    if(v>TA){glow(R.x,R.y,170,Math.exp(-(((v-TA-.045)/.05)**2)));sig(PR,(v-TA-.06)/.3)}}
+  const l1=1-seg(p,.22,.28),l2=seg(p,.79,.82),ls=phone?26:17;
+  c.globalAlpha=Math.max(l1,l2);tag('Short axon',phone?320:440,phone?178:200,'left',ls);tag('Long axon',phone?330:350,phone?760:745,'left',ls);c.globalAlpha=1;
+  chart(done?v:u,done,Math.max(l1,l2));
+}
+
+/* cross-section view: the inner tongue advances around the axon, so older layers are pushed outward */
+const TURNS=6.5,RA=118,ANG=2.45;
+function section(p,al){
+  c.save();c.globalAlpha=al;
+  const reach=sm(seg(p,.36,.43)),w=seg(p,.43,.64),T=w*TURNS*TAU,d=mix(25,15,sm(seg(p,.56,.67))),X=560,Y=390,r0=RA+d*.75;
+  const pt=s=>{const a=ANG+(T-s),r=r0+s/TAU*d;return[X+Math.cos(a)*r,Y+Math.sin(a)*r]};
+  /* axon */
+  const g=c.createRadialGradient(X-40,Y-45,10,X,Y,RA);g.addColorStop(0,'#aab5ff');g.addColorStop(.7,'#6b79d8');g.addColorStop(1,'#3b4494');c.fillStyle=g;c.beginPath();c.arc(X,Y,RA,0,TAU);c.fill();line(5,'#c9d0ff');
+  const r=rng(91);for(let i=0;i<70;i++){const a=r()*TAU,q=Math.sqrt(r())*(RA-16);c.beginPath();c.arc(X+Math.cos(a)*q,Y+Math.sin(a)*q,i%4?2.4:4.2,0,TAU);if(i%4){c.fillStyle='#2b3379';c.fill()}else line(1.8,'#e4e8ff')}
+  for(const[mx,my,ma]of[[-42,30,.5],[46,-38,-.6]]){c.save();c.translate(X+mx,Y+my);c.rotate(ma);c.beginPath();c.ellipse(0,0,24,13,0,0,TAU);c.fillStyle='#d98a7c';c.fill();line(2.5,'#ffc9bb');c.beginPath();for(let i=-16;i<=16;i+=8){c.moveTo(i,-7);c.lineTo(i+3,6)}line(2,'#8d3a30');c.restore()}
+  /* process from the cell body */
+  const S=[60,900],E=pt(T),Q=[mix(S[0],E[0],reach),mix(S[1],E[1],reach)];
+  const ctl=[mix(S[0],Q[0],.75)-70*reach,mix(S[1],Q[1],.55)];
+  c.lineCap='round';c.lineJoin='round';
+  const arm=()=>{c.beginPath();c.moveTo(...S);c.quadraticCurveTo(...ctl,...Q)},coil=()=>{c.beginPath();const n=Math.max(2,Math.ceil(T/.07));for(let i=0;i<=n;i++){const q=pt(T*i/n);i?c.lineTo(...q):c.moveTo(...q)}};
+  const m=d*.78;
+  arm();line(m+16,COL.o[2]);if(T>0){coil();line(m,COL.o[2])}
+  arm();line(m+8,COL.o[1]);if(T>0){coil();line(m*.72,COL.o[1])}
+  arm();line(5,COL.o[0]);if(T>0){coil();line(m*.2,COL.o[0])}
+  const tip=T>0?pt(0):Q;ball(...tip,mix(17,m*.62,sm(cl(w*5))),COL.o);
+  ball(20,930,150,COL.o);
+  const fs=phone?28:18;
+  tag('Axon',X,Y+7,'center',fs);
+  if(reach>.2){c.globalAlpha=al*seg(reach,.2,.8);tag('Oligodendrocyte process',phone?250:268,phone?770:760,'left',fs)}
+  if(w>.25){c.globalAlpha=al*seg(w,.25,.45);const ry=r0+w*TURNS*d+20;tag('Myelin',X+ry*.74+6,Y-ry*.74,'left',fs)}
+  c.restore();
+}
+function draw(p){
+  c.clearRect(0,0,W,H);
+  const bg=c.createRadialGradient(W*.66,H*.45,0,W*.66,H*.45,Math.max(W,H)*.7);bg.addColorStop(0,'#0f2129');bg.addColorStop(1,'#05080b');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  /* fit the 1000 x 820 scene beside the caption, or above it on a phone */
+  const bx=phone?0:Math.min(W*.36,(W-1320)/2+480>0?Math.max(W*.36,(W-1320)/2+470):W*.36),bw=W-bx-(phone?0:24),by=phone?20:24,bh=(phone?H-20-270:H-100),k=Math.min(bw/1000,bh/820),ox=bx+(bw-1000*k)/2,oy=by+(bh-820*k)/2;
+  const zin=sm(seg(p,.35,.43)),zout=sm(seg(p,.67,.76)),z=zin*(1-zout),f=on(PB,.37);
+  const cross=sm(cl((z-.35)/.5));
+  if(cross<1){c.save();c.globalAlpha=1;c.translate(ox,oy);c.scale(k,k);const s=1+z*z*7;c.translate(mix(0,560,z),mix(0,390,z));c.scale(s,s);c.translate(-f[0]*z,-f[1]*z);circuit(p);c.restore();
+    if(cross>0){c.globalAlpha=cross;c.fillStyle=bg;c.fillRect(0,0,W,H);c.globalAlpha=1}}
+  if(cross>0){c.save();c.translate(ox,oy);c.scale(k,k);const s=mix(.45,1,cross);c.translate(560,390);c.scale(s,s);c.translate(-560,-390);section(p,cross);c.restore()}
+  if(phone){const g=c.createLinearGradient(0,H-335,0,H-250);g.addColorStop(0,'rgba(5,8,11,0)');g.addColorStop(1,'#05080b');c.fillStyle=g;c.fillRect(0,H-335,W,335)}
+  else{const g=c.createLinearGradient(bx-160,0,bx+190,0);g.addColorStop(0,'#05080b');g.addColorStop(1,'rgba(5,8,11,0)');c.fillStyle=g;if(cross>0){c.globalAlpha=cross*.85;c.fillRect(0,0,bx+190,H);c.globalAlpha=1}}
+  const R4=[[-1,.23],[.245,.39],[.405,.7],[.73,2]];
+  caps.forEach((e,i)=>e.style.opacity=Math.min(seg(p,R4[i][0],R4[i][0]+.02),1-seg(p,R4[i][1]-.015,R4[i][1])));
+  steps.forEach((b,i)=>{b.lastChild.style.transform=`scaleX(${seg(p,ST[i],ST[i+1])})`;b.setAttribute('aria-current',p>=ST[i]&&p<(i<3?ST[i+1]:2))});
+}
+/* plays by itself while it is on screen: LEN seconds, a short hold, then a fade back to the start */
+const steps=[...document.querySelectorAll('.st')],ST=[0,.235,.395,.72,1],LEN=27,HOLD=2.2,FADE=.6;
+let t=still?LEN*.93:0,last=0,raf=0,seen=false,run=!still;
+const paint=()=>{draw(cl(t/LEN));cv.style.opacity=t>LEN+HOLD?1-cl((t-LEN-HOLD)/FADE):run?cl(t/FADE):1};
+const tick=now=>{raf=0;if(run&&seen){t+=Math.min(.05,(now-last)/1000);if(t>LEN+HOLD+FADE)t=0}last=now;paint();if(run&&seen)raf=requestAnimationFrame(tick)};
+const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const label=()=>$('hold').textContent=run?'Pause':'Play';
+$('hold').onclick=()=>{run=!run;if(run&&t>=LEN)t=0;label();kick()};
+/* with reduced motion, or while paused, a step shows a still from the middle of that part */
+steps.forEach((b,i)=>b.onclick=()=>{t=LEN*(run?ST[i]+.004:[.15,.35,.6,.9][i]);if(run&&!i)t=0;kick()});
+const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()},{threshold:.25});eye.observe(story);
+label();
+if(still)$('film').pause();
+const ro=new ResizeObserver(size);ro.observe(cv);
+document.fonts?.ready.then(()=>kick());
+}
 </script>
-  
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const grid = document.getElementById('gallery-grid');
-  if (!grid) return;
-
-  fetch('gallery.json?v=' + Date.now())
-    .then(r => r.json())
-    .then(items => {
-      grid.innerHTML = '';
-
-      items.forEach(item => {
-        const fig = document.createElement('figure');
-        fig.className = 'gallery-item';
-
-        let media;
-
-        if (item.type === 'video') {
-          media = document.createElement('video');
-          media.className = 'gallery-media gallery-video';
-          media.muted = true;
-          media.loop = true;
-          media.playsInline = true;         // iOS autoplay requires this
-          media.setAttribute('preload', 'metadata'); // poster helps first paint
-          media.setAttribute('data-autoplay', '');
-
-          if (item.poster) media.poster = item.poster;
-
-          // Support either a single src or an array of sources
-          if (Array.isArray(item.sources) && item.sources.length) {
-            item.sources.forEach(s => {
-              const srcEl = document.createElement('source');
-              srcEl.src = s.src;
-              if (s.type) srcEl.type = s.type;
-              media.appendChild(srcEl);
-            });
-          } else if (item.src) {
-            // fallback: single src
-            const srcEl = document.createElement('source');
-            srcEl.src = item.src;
-            // try to infer type
-            if (item.src.endsWith('.mp4')) srcEl.type = 'video/mp4';
-            if (item.src.endsWith('.webm')) srcEl.type = 'video/webm';
-            media.appendChild(srcEl);
-          }
-
-        } else { // image
-          media = document.createElement('img');
-          media.className = 'gallery-media';
-          media.src = item.src;
-          media.alt = item.alt || item.caption || 'Gallery image';
-          media.loading = 'lazy';
-        }
-
-        const cap = document.createElement('figcaption');
-        cap.className = 'gallery-caption';
-        cap.textContent = item.caption || '';
-
-        fig.appendChild(media);
-        fig.appendChild(cap);
-        grid.appendChild(fig);
-      });
-
-      // 🔁 INIT AUTOPLAY OBSERVER *after* videos exist
-      const vids = Array.from(document.querySelectorAll('.gallery-video[data-autoplay]'));
-      if (vids.length && 'IntersectionObserver' in window) {
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            const v = entry.target;
-            if (prefersReduced) { v.pause(); return; }
-            if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
-              v.play().catch(()=>{});
-            } else {
-              v.pause();
-              v.currentTime = 0;
-            }
-          });
-        }, { threshold: [0.5] });
-
-        vids.forEach(v => io.observe(v));
-      }
-    })
-    .catch(err => {
-      console.error('Failed to load gallery.json', err);
-      grid.innerHTML = '<p class="muted">Could not load gallery items.</p>';
-    });
-});
-</script>
-
-	  
-	  <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const grid = document.getElementById('alumni-grid');
-  if (!grid) return;
-
-  fetch('alumni.json?v=' + Date.now())
-    .then(res => {
-      if (!res.ok) throw new Error('Network ' + res.status);
-      return res.json();
-    })
-    .then(list => {
-      grid.innerHTML = '';
-      list.forEach(p => {
-        const card = document.createElement('article');
-        card.className = 'alumni-card';
-        const src = p.img || 'images/placeholder.jpg';
-       card.innerHTML = `
-   <img src="${src}" alt="${((p.alt || p.name || 'Lab alumnus')).replace(/"/g,'&quot;')}" loading="lazy">
-  <div class="alumni-name">${p.name || ''}</div>
-  ${p.position ? `<div class="alumni-position">${p.position}</div>` : ''}
-  ${p.location ? `<div class="alumni-location">${p.location}</div>` : ''}
-`;
-
-        grid.appendChild(card);
-      });
-      if (!list.length) grid.innerHTML = '<p class="muted">No alumni listed yet.</p>';
-    })
-    .catch(err => {
-      console.error('Failed to load alumni.json:', err);
-      grid.innerHTML = '<p class="muted">Could not load alumni.</p>';
-    });
-});
-</script>
-	  
-<!-- Cloudflare Web Analytics -->
-<!-- replace the existing beacon snippet -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token":"ea0cb5b091ee4f1a9d6a7649b63a3a7a"}'>
-	  </script>
-
-	  <!-- End Cloudflare Web Analytics -->
-
-	  <div id="lightbox" class="lb" aria-hidden="true">
-  <button class="lb-close" type="button" aria-label="Close (Esc)">×</button>
-  <div class="lb-body" role="dialog" aria-modal="true" aria-labelledby="lb-cap">
-    <img id="lb-img" alt="">
-    <video id="lb-video" controls playsinline></video>
-    <div id="lb-cap" class="lb-cap"></div>
-  </div>
-</div>
-	  
-	<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lb-img');
-  const lbVideo = document.getElementById('lb-video');
-  const lbCap = document.getElementById('lb-cap');
-
-  // Open from gallery
-  document.getElementById('gallery-grid')?.addEventListener('click', (e) => {
-    const fig = e.target.closest('.gallery-item');
-    if (!fig) return;
-
-    const media = fig.querySelector('.gallery-media');  // img or video
-    const caption = fig.querySelector('.gallery-caption')?.textContent || '';
-
-    // reset modal media
-    lbImg.style.display = 'none'; lbImg.removeAttribute('src');
-    lbVideo.style.display = 'none'; lbVideo.pause(); lbVideo.removeAttribute('poster'); lbVideo.innerHTML = '';
-
-    if (media?.tagName === 'IMG') {
-      lbImg.src = media.src;                 // same file, just displayed with contain
-      lbImg.style.display = 'block';
-    } else if (media?.tagName === 'VIDEO') {
-      media.querySelectorAll('source').forEach(s0 => {
-        const s = document.createElement('source');
-        s.src = s0.src; if (s0.type) s.type = s0.type;
-        lbVideo.appendChild(s);
-      });
-      if (media.poster) lbVideo.poster = media.poster;
-      lbVideo.style.display = 'block';
-      lbVideo.load();
-      lbVideo.play().catch(()=>{});
-    }
-
-    lbCap.textContent = caption;
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  });
-
-  // Close (X or backdrop or Esc)
-  function closeLB(){
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    lbVideo.pause();
-  }
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb || e.target.closest('.lb-close')) closeLB();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLB(); });
-});
-</script>
-	  
-	<script>
-(function () {
-  const grid = document.getElementById('lablife-grid');
-  if (!grid) return;
-
-  // If your JSON only contains filenames, set a base path:
-  // const BASE = 'images/Lab-life/';
-
-  fetch('lab-life.json?v=' + Date.now())
-    .then(r => {
-      if (!r.ok) throw new Error('Failed to load lab-life.json (' + r.status + ')');
-      return r.json();
-    })
-    .then(items => {
-      if (!Array.isArray(items) || !items.length) {
-        grid.innerHTML = '<p class="muted">Lab Life photos coming soon.</p>';
-        return;
-      }
-
-      const frag = document.createDocumentFragment();
-
-      items.forEach(item => {
-        const figure = document.createElement('figure');
-        figure.className = 'lablife-card';
-
-        const img = document.createElement('img');
-        img.className = 'lablife-media';
-        // If your JSON already has full paths, keep as is:
-        img.src = item.src; // or BASE + item.src if JSON has only filenames
-        img.alt = item.alt || item.caption || 'Lab life photo';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-
-        figure.appendChild(img);
-
-        if (item.caption) {
-          const cap = document.createElement('figcaption');
-          cap.className = 'lablife-caption';
-          cap.textContent = item.caption;
-          figure.appendChild(cap);
-        }
-
-        frag.appendChild(figure);
-      });
-
-      grid.innerHTML = '';
-      grid.appendChild(frag);
-    })
-    .catch(err => {
-      console.error('Lab Life load error:', err);
-      grid.innerHTML = '<p class="muted">Could not load Lab Life images right now.</p>';
-    });
-})();
-</script>
-
-
-
-
-
-  </body>
+</body>
 </html>

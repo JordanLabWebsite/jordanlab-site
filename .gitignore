@@ -1,1 +1,6 @@
 *.ai
+
+# Never publish: raw material and work in progress
+/[Ss]tuff/
+/index-new.html
+/gallery-new.json
