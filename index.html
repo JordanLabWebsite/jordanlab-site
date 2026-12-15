@@ -478,7 +478,7 @@ header::after { content: none; }
 		
 		/* Mobile-only Bio button & overlay behavior */
 @media (hover: none) and (pointer: coarse) {
-  .person { position: relative; }
+  .person { position: relative; padding-bottom: 3.4rem; }   /* room for the Bio button */
 
   /* insert a small pill button in the corner */
   .bio-toggle {
@@ -510,7 +510,7 @@ header::after { content: none; }
     align-items: flex-end;
   }
   .person .person-overlay .p-bio {
-    max-height: 70%;
+    max-height: 100%;
     overflow: auto;
     font-size: .95rem;
     line-height: 1.5;
@@ -519,6 +519,7 @@ header::after { content: none; }
   /* when a card is open, show overlay */
   .person.is-open .person-overlay {
     opacity: 1;
+    background: rgba(0,0,0,.82);   /* dark backing so the bio is readable over the photo */
     pointer-events: auto;
     transform: translateY(0);
   }
@@ -1447,24 +1448,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const pmid = item.pmid ? String(item.pmid).trim() : '';
         const href = pmid
           ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
-          : '#';
+          : '';
+        // only cards with a paper are links
+        const open = href ? `<a href="${href}" target="_blank" rel="noopener">` : '<div>';
+        const close = href ? '</a>' : '</div>';
 
         const card = document.createElement('article');
         card.className = 'glance-card';
         card.setAttribute('role', 'listitem');
 
         card.innerHTML = `
-          <a href="${href}" target="_blank" rel="noopener">
+          ${open}
             <div class="glance-media" aria-hidden="true">
               <img src="${escapeHTML(item.img || 'images/placeholder.jpg')}" alt="">
               <div class="glance-overlay"></div>
             </div>
             <div class="glance-body">
-              <div class="glance-title">${escapeHTML(item.title || '')}</div>
+              <div class="glance-title">${summaryToHTML(item.title)}</div>
               <div class="glance-meta">${pmid ? 'PMID: ' + pmid : ''}</div>
               ${item.summary ? `<p class="glance-summary">${summaryToHTML(item.summary)}</p>` : ''}
             </div>
-          </a>
+          ${close}
         `;
         grid.appendChild(card);
       });
